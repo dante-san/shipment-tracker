@@ -1,50 +1,68 @@
 # Shipment Tracker
 
-A Laravel 12 web application for tracking shipments from origin to delivery.
+Laravel 12 application for tracking shipments with status timeline.
 
 ## Requirements
 
 - PHP 8.2+
 - Composer
-- Node.js 18+ & npm
+- Node.js 18+
+- npm
 
-## Setup
+## Installation
 
 ```bash
-# 1. Clone
-git clone <your-repo-url>.git
+# Clone and install
+git clone https://github.com/dante-san/shipment-tracker.git
 cd shipment-tracker
-
-# 2. Install dependencies
 composer install
 npm install
 
-# 3. Environment
+# Setup environment
 cp .env.example .env
 php artisan key:generate
 
-# 4. Database (uses SQLite by default — no server needed)
+# Database (SQLite)
+touch database/database.sqlite
 php artisan migrate
 php artisan db:seed
 
-# 5. Start
-npm run dev          # terminal 1
-php artisan serve    # terminal 2
+# Start
+npm run dev          # Terminal 1 - keep running
+php artisan serve    # Terminal 2
 ```
 
-Open **http://localhost:8000** in your browser.
+Open http://localhost:8000
 
 ## Features
 
-- **Shipment List** (`/shipments`) — paginated, searchable by tracking number.
-- **Shipment Detail** (`/shipments/{id}`) — full sender/receiver info + status timeline with timestamps.
+**Page 1: Shipment List** (`/shipments`)
+
+- Paginated table (15 per page)
+- Search by tracking number
+- Click tracking number to view details
+
+**Page 2: Shipment Detail** (`/shipments/{id}`)
+
+- Sender/receiver information
+- Status timeline with timestamps and locations
+
+## Database
+
+**shipments** table:
+
+- tracking_number, sender/receiver info, destination_city, status, shipment_date
+
+**status_logs** table:
+
+- shipment_id (FK), status, location, timestamps
+
+Status flow: Pending → In Transit → Delivered
 
 ## Tech Stack
 
-| Layer     | Technology                 |
-| --------- | -------------------------- |
-| Framework | Laravel 12                 |
-| Language  | PHP 8.2+                   |
-| Database  | SQLite (swappable)         |
-| UI        | Bootstrap 5 via Laravel UI |
-| ORM       | Eloquent                   |
+Laravel 12 | PHP 8.2 | SQLite | Bootstrap 5 | Blade Templates
+
+---
+
+Seeded with 50 sample shipments for testing.
